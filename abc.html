@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSE Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        #messages {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f4f4f4;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>FastAPI SSE Test</h1>
+
+    <div id="status">Connecting...</div>
+    <br />
+
+    <div id="messages"></div>
+
+    <script>
+        const messagesDiv = document.getElementById("messages");
+        const statusDiv = document.getElementById("status");
+
+        const eventSource = new EventSource(
+            "https://code-snippet-g3oi.onrender.com/event"
+        );
+
+        eventSource.onopen = () => {
+            statusDiv.innerText = "Connected";
+        };
+
+        eventSource.onmessage = (event) => {
+            console.log("Received:", event.data);
+
+            const div = document.createElement("div");
+            div.className = "message";
+            div.innerText = event.data;
+
+            messagesDiv.appendChild(div);
+        };
+
+        eventSource.onerror = (error) => {
+            console.error("SSE Error:", error);
+            statusDiv.innerText = "Connection error";
+        };
+    </script>
+</body>
+</html>
